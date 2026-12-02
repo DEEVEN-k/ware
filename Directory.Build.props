@@ -1,0 +1,15 @@
+<Project>
+  <!-- Réglages communs à tous les projets .NET de Waɖɛ (src/ et tests/). -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <!-- Les noms de types et membres suivent le vocabulaire juridique français du modèle. -->
+    <NoWarn>$(NoWarn);CA1062;CA1848;CA1515;CA1711;CA1716;CA1724;CA1002;CA2007;CA1819;CA1308;CA1305;CA1307;CA1309;CA1310;CA1311;CA1304</NoWarn>
+  </PropertyGroup>
+</Project>

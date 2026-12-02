@@ -1,0 +1,75 @@
+{
+  "meta": {
+    "objet": "Jeu de démonstration du module Accès : organisations, cabinet, utilisateurs et mandat fictifs",
+    "usage": "Environnements de développement, de recette et de démonstration uniquement. Refusé en production.",
+    "scenario": "Une SARL togolaise sans correspondant désigné, accompagnée par un cabinet sur deux directions ; une association béninoise qui démarre seule."
+  },
+  "utilisateurs": [
+    { "id": "d0000000-0000-4000-8000-000000000101", "courriel": "admin@sarl-demo.invalid", "nomComplet": "Afi Démo (administratrice)", "doubleAuthActive": true },
+    { "id": "d0000000-0000-4000-8000-000000000102", "courriel": "rt@sarl-demo.invalid", "nomComplet": "Kodjo Démo (responsable de traitement)", "doubleAuthActive": true },
+    { "id": "d0000000-0000-4000-8000-000000000103", "courriel": "rh@sarl-demo.invalid", "nomComplet": "Ama Démo (contributrice RH)", "doubleAuthActive": false },
+    { "id": "d0000000-0000-4000-8000-000000000104", "courriel": "audit@sarl-demo.invalid", "nomComplet": "Yao Démo (lecteur auditeur)", "doubleAuthActive": false },
+    { "id": "d0000000-0000-4000-8000-000000000201", "courriel": "admin@cabinet-demo.invalid", "nomComplet": "Essi Démo (administratrice du cabinet)", "doubleAuthActive": true },
+    { "id": "d0000000-0000-4000-8000-000000000202", "courriel": "referent@cabinet-demo.invalid", "nomComplet": "Komi Démo (consultant référent)", "doubleAuthActive": true },
+    { "id": "d0000000-0000-4000-8000-000000000203", "courriel": "consultant@cabinet-demo.invalid", "nomComplet": "Abla Démo (consultante)", "doubleAuthActive": true },
+    { "id": "d0000000-0000-4000-8000-000000000301", "courriel": "admin@asso-demo.invalid", "nomComplet": "Codjo Démo (administrateur et correspondant)", "doubleAuthActive": true }
+  ],
+  "organisations": [
+    {
+      "id": "d0000000-0000-4000-8000-000000001001", "denomination": "SARL de démonstration", "formeJuridique": "SARL",
+      "identifiantFiscal": "DEMO-NIF-0001", "rccm": "DEMO-RCCM-0001", "adresse": "Lomé (adresse fictive)", "secteur": "Commerce",
+      "trancheEffectif": "50 à 249", "paysEtablissement": "TG", "visaActive": true,
+      "services": [
+        { "id": "d0000000-0000-4000-8000-000000001101", "libelle": "Direction générale" },
+        { "id": "d0000000-0000-4000-8000-000000001102", "libelle": "Ressources humaines", "parentId": "d0000000-0000-4000-8000-000000001101" },
+        { "id": "d0000000-0000-4000-8000-000000001103", "libelle": "Direction commerciale", "parentId": "d0000000-0000-4000-8000-000000001101" },
+        { "id": "d0000000-0000-4000-8000-000000001104", "libelle": "Systèmes d'information", "parentId": "d0000000-0000-4000-8000-000000001101" }
+      ],
+      "membres": [
+        { "utilisateurId": "d0000000-0000-4000-8000-000000000101", "roles": ["AdministrateurOrganisation"] },
+        { "utilisateurId": "d0000000-0000-4000-8000-000000000102", "roles": ["ResponsableTraitement"] },
+        { "utilisateurId": "d0000000-0000-4000-8000-000000000103", "roles": ["ContributeurMetier"], "perimetreServices": ["d0000000-0000-4000-8000-000000001102"] },
+        { "utilisateurId": "d0000000-0000-4000-8000-000000000104", "roles": ["LecteurAuditeur"] }
+      ]
+    },
+    {
+      "id": "d0000000-0000-4000-8000-000000002001", "denomination": "Cabinet de démonstration (dossier propre)", "formeJuridique": "SARL",
+      "paysEtablissement": "TG", "secteur": "Conseil", "trancheEffectif": "1 à 9", "circuitFusionne": true,
+      "services": [], "membres": []
+    },
+    {
+      "id": "d0000000-0000-4000-8000-000000003001", "denomination": "Association de démonstration", "formeJuridique": "association",
+      "paysEtablissement": "BJ", "secteur": "Associations et mutuelles", "trancheEffectif": "1 à 9", "circuitFusionne": true,
+      "services": [], 
+      "membres": [
+        { "utilisateurId": "d0000000-0000-4000-8000-000000000301", "roles": ["AdministrateurOrganisation", "Correspondant"] }
+      ]
+    }
+  ],
+  "cabinets": [
+    {
+      "id": "d0000000-0000-4000-8000-000000004001", "denomination": "Cabinet de démonstration",
+      "organisationPropreId": "d0000000-0000-4000-8000-000000002001",
+      "membres": [
+        { "utilisateurId": "d0000000-0000-4000-8000-000000000201", "role": "AdministrateurCabinet" },
+        { "utilisateurId": "d0000000-0000-4000-8000-000000000202", "role": "ConsultantReferent" },
+        { "utilisateurId": "d0000000-0000-4000-8000-000000000203", "role": "ConsultantContributeur" }
+      ]
+    }
+  ],
+  "mandats": [
+    {
+      "id": "d0000000-0000-4000-8000-000000005001",
+      "organisationId": "d0000000-0000-4000-8000-000000001001", "cabinetId": "d0000000-0000-4000-8000-000000004001",
+      "niveau": "Contribution", "portee": "ServicesOuDirections",
+      "servicesOuEntites": ["d0000000-0000-4000-8000-000000001102", "d0000000-0000-4000-8000-000000001103"],
+      "dateDebut": "2026-10-01", "dateFin": "2027-09-30", "statut": "Actif",
+      "actionsReservees": ["VisaAvantDepot", "NotificationViolation", "RevocationMandat"],
+      "accepteParId": "d0000000-0000-4000-8000-000000000101",
+      "affectations": [
+        { "utilisateurId": "d0000000-0000-4000-8000-000000000202" },
+        { "utilisateurId": "d0000000-0000-4000-8000-000000000203" }
+      ]
+    }
+  ]
+}

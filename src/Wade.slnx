@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="../tests/Wade.Seeding.Tests/Wade.Seeding.Tests.csproj" />
+  <Project Path="Wade.Infrastructure/Wade.Infrastructure.csproj" />
+  <Project Path="Wade.Modules.Acces/Wade.Modules.Acces.csproj" />
+  <Project Path="Wade.Modules.Pilotage/Wade.Modules.Pilotage.csproj" />
+  <Project Path="Wade.Modules.Referentiels/Wade.Modules.Referentiels.csproj" />
+  <Project Path="Wade.Seeder/Wade.Seeder.csproj" />
+  <Project Path="Wade.SharedKernel/Wade.SharedKernel.csproj" />
+</Solution>

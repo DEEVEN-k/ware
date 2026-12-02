@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "objet": "Valeurs par défaut des périodes et seuils paramétrables",
+    "source": "G07 - Périodes et seuils paramétrables, version 1.0 du 6 septembre 2026, § 1 (transcription du tableau du livrable Word)",
+    "convention": "Durées au format ISO 8601 (P12M = 12 mois, P30D = 30 jours, PT30M = 30 minutes). niveau = niveau le plus fin auquel la valeur peut être redéfinie. Une valeur de niveau Organisation est chargée au niveau global, comme valeur par défaut ; une valeur de niveau Juridiction est chargée pour chaque juridiction."
+  },
+  "parametres": [
+    { "cle": "revue.periode", "libelle": "Période de revue des fiches", "valeur": "P12M", "niveau": "Organisation", "modifiable_par": "AdministrateurOrganisation" },
+    { "cle": "revue.periode_regime_lourd", "libelle": "Période de revue des fiches à régime lourd (autorisation, décret, acte réglementaire)", "valeur": "P6M", "niveau": "Organisation", "modifiable_par": "AdministrateurOrganisation" },
+    { "cle": "alerte.dossier_sans_suite.majoration", "libelle": "Dossier déposé sans suite : délai d'instruction de la juridiction, majoré de", "valeur": "P15D", "niveau": "Juridiction", "modifiable_par": "BackOffice" },
+    { "cle": "alerte.formalite_non_deposee.delai", "libelle": "Formalité qualifiée non déposée", "valeur": "P30D", "niveau": "Organisation", "modifiable_par": "AdministrateurOrganisation" },
+    { "cle": "aipd.seuil_volume_personnes", "libelle": "Seuil de volume de personnes concernées", "valeur": 10000, "niveau": "Juridiction", "modifiable_par": "BackOffice", "controle_referentiel": "aipd.seuil" },
+    { "cle": "violation.rappels", "libelle": "Rappels du délai de notification (part du délai écoulé)", "valeur": [0.25, 0.5, 0.75, 0.9], "niveau": "Juridiction", "modifiable_par": "BackOffice", "controle_referentiel": "violations.rappels" },
+    { "cle": "mandat.preavis_echeance", "libelle": "Préavis d'échéance de mandat", "valeur": ["P30D", "P7D"], "niveau": "Global", "modifiable_par": "BackOffice" },
+    { "cle": "decision.preavis_expiration", "libelle": "Préavis d'expiration d'une décision", "valeur": ["P60D", "P15D"], "niveau": "Juridiction", "modifiable_par": "BackOffice" },
+    { "cle": "tache.relance_retard", "libelle": "Relance des tâches en retard", "valeur": "P7D", "niveau": "Organisation", "modifiable_par": "AdministrateurOrganisation" },
+    { "cle": "session.expiration_inactivite", "libelle": "Expiration de session (inactivité). Jamais pendant la saisie d'une déclaration de violation (G07 § 2).", "valeur": "PT30M", "niveau": "Global", "modifiable_par": "BackOffice" },
+    { "cle": "connexion.tentatives", "libelle": "Tentatives de connexion avant blocage temporaire", "valeur": { "maximum": 5, "blocage": "PT15M" }, "niveau": "Global", "modifiable_par": "BackOffice" }
+  ]
+}

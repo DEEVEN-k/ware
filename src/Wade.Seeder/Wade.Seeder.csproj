@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>wade-seed</AssemblyName>
+    <RootNamespace>Wade.Seeder</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Wade.Modules.Acces\Wade.Modules.Acces.csproj" />
+    <ProjectReference Include="..\Wade.Modules.Referentiels\Wade.Modules.Referentiels.csproj" />
+    <ProjectReference Include="..\Wade.Modules.Pilotage\Wade.Modules.Pilotage.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <!--
+    Sources des seeders. Les fichiers d'AMELEGAL ne sont PAS copiés dans src/ : ils sont lus à leur
+    place dans le dépôt et déposés dans donnees/amelegal/ à la compilation. Une mise à jour d'AMELEGAL
+    se fait donc en remplaçant le fichier livré, sans toucher au code.
+    Ouvrir une juridiction : ajouter ses deux lignes ci-dessous (référentiel et cas de recette).
+  -->
+  <PropertyGroup>
+    <Depot>$(MSBuildThisFileDirectory)..\..\</Depot>
+    <SpecCommunes>$(Depot)00 Commun aux deux pays\02 Livrables communs\_spécifications développeur\</SpecCommunes>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="$(SpecCommunes)registre-champs.csv" Link="donnees/amelegal/commun/registre-champs.csv" CopyToOutputDirectory="PreserveNewest" SourceSeed="true" />
+    <None Include="$(SpecCommunes)alertes.json" Link="donnees/amelegal/commun/alertes.json" CopyToOutputDirectory="PreserveNewest" SourceSeed="true" />
+    <None Include="$(SpecCommunes)bulles-information.json" Link="donnees/amelegal/commun/bulles-information.json" CopyToOutputDirectory="PreserveNewest" SourceSeed="true" />
+    <None Include="$(Depot)01 Togo\01 Livrables Togo\_spécifications développeur\referentiel-togo.json" Link="donnees/amelegal/TG/referentiel.json" CopyToOutputDirectory="PreserveNewest" SourceSeed="true" />
+    <None Include="$(Depot)01 Togo\01 Livrables Togo\_spécifications développeur\cas-de-recette-togo.csv" Link="donnees/amelegal/TG/cas-de-recette.csv" CopyToOutputDirectory="PreserveNewest" SourceSeed="true" />
+    <None Include="$(Depot)02 Bénin\01 Livrables Bénin\_spécifications développeur\referentiel-benin.json" Link="donnees/amelegal/BJ/referentiel.json" CopyToOutputDirectory="PreserveNewest" SourceSeed="true" />
+    <None Include="$(Depot)02 Bénin\01 Livrables Bénin\_spécifications développeur\cas-de-recette-benin.csv" Link="donnees/amelegal/BJ/cas-de-recette.csv" CopyToOutputDirectory="PreserveNewest" SourceSeed="true" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="donnees/wade/**;donnees/demo/**" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="VerifierSourcesSeed" BeforeTargets="Build">
+    <Error Condition="'%(None.SourceSeed)' == 'true' And !Exists('%(None.FullPath)')" Text="Source de seed introuvable : %(None.FullPath)" />
+  </Target>
+</Project>
